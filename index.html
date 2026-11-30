@@ -11,20 +11,6 @@
 <meta name="theme-color" content="#1b8cf0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Mercaduko — Todo en un lugar</title>
-  <link rel="canonical" href="https://mercaduko.com/">
-
-<meta property="og:site_name" content="Mercaduko">
-<meta property="og:title" content="Mercaduko — Todo en un lugar">
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "Mercaduko",
-  "alternateName": "mercaduko.com",
-  "url": "https://mercaduko.com/"
-}
-</script>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -400,6 +386,8 @@ nav{position:sticky;top:0;z-index:1000;background:var(--blue);height:var(--nav-h
   <button class="cattab" data-cat="aseo" onclick="setCatDirect('aseo')"><span class="cattab-icon">🧴</span>Aseo</button>
   <button class="cattab" data-cat="Bebidas" onclick="setCatDirect('Bebidas')"><span class="cattab-icon">🧃</span>Bebidas</button>
   <button class="cattab" data-cat="confituras" onclick="setCatDirect('confituras')"><span class="cattab-icon">🍫</span>Confituras</button>
+ <button class="cattab" data-cat="confituras" onclick="setCatDirect('gas')"><span class="cattab-icon">🛢️</span>Gas licuado</button>
+
 </div>
 
 <div class="hero-wrap">
@@ -455,7 +443,9 @@ nav{position:sticky;top:0;z-index:1000;background:var(--blue);height:var(--nav-h
     <div class="cat-pill" data-cat="aseo" onclick="setCatDirect('aseo')"><div class="cat-pill-icon">🧴</div><div class="cat-pill-name">Aseo</div></div>
     <div class="cat-pill" data-cat="Bebidas" onclick="setCatDirect('Bebidas')"><div class="cat-pill-icon">🧃</div><div class="cat-pill-name">Bebidas</div></div>
     <div class="cat-pill" data-cat="confituras" onclick="setCatDirect('confituras')"><div class="cat-pill-icon">🍫</div><div class="cat-pill-name">Confituras</div></div>
-  </div>
+    <div class="cat-pill" data-cat="gas licuado" onclick="setCatDirect('gas')"><div class="cat-pill-icon">🛢️</div><div class="cat-pill-name">Gas Licuado</div></div>
+</div>
+  
 </div>
 
 <div class="filters-bar">
@@ -658,7 +648,7 @@ const PRODUCTS = [
   {
     id:'a6', name:'Huevos de Exportación x30',
      cat:'alimentos', price:7, old:null, rating:4.8, reviews:90, badge:'hot', disc:'',
-    freeShip:true, stock:50, visible:true, img:'images/huevos.jpg',
+    freeShip:true, stock:0, visible:true, img:'images/huevos.jpg',
     desc:'Cartón de 30 huevos de exportación, blancos, talla grande. Frescos.'
   },
   {
@@ -682,7 +672,7 @@ const PRODUCTS = [
   {
     id:'a10', name:'Paquete de Pollo {muslo-contramuslo}', 
     cat:'alimentos', price:13, old:null, rating:4.8, reviews:201, badge:'hot', disc:'',
-    freeShip:true, stock:50, visible:true, img:'images/cadera.jpg',
+    freeShip:true, stock:20, visible:true, img:'images/cadera.jpg',
     desc:'Muslos con contramuslo de pollo. Calidad premium.'
   },
   {
@@ -750,7 +740,7 @@ const PRODUCTS = [
   },
   {
     id:'be2', name:'Yogurt Probiótico 500ml', cat:'Bebidas', price:3, old:null, rating:4.7, reviews:0, badge:'new', disc:'',
-    freeShip:true, stock:0, visible:true, img:'images/yogurtF.jpg',
+    freeShip:true, stock:20, visible:true, img:'images/yogurtF.jpg',
     desc:'Yogurt probiótico cremoso 500ml.',
     flavors:[
       {name:'Fresa',    img:'images/yogurtF.jpg',          stock:20},
@@ -798,9 +788,27 @@ const PRODUCTS = [
   {
     id:'cf2', name:'Leche Condensada', cat:'confituras', 
     price:2, old:null, rating:4.6, reviews:115, badge:'', disc:'',
-    freeShip:true, stock:60, visible:true, img:'images/lecheC.jpg',
+    freeShip:true, stock:100, visible:true, img:'images/lecheC.jpg',
     desc:'Leche condensada azucarada ideal para tus dulces.'
   },
+{
+    id:'gs1', name:'Cilindro de Gas', cat:'gas', 
+    price:110, old:null, rating:4.6, reviews:115, badge:'', disc:'',
+    freeShip:true, stock:100, visible:true, img:'images/gas.jpg',
+    desc:'Cilindros de gas de 7kg y 9kg (Entrega en 5 dias).'
+     ,sizes:[
+      {name:'7kg',  price:105},    // ← PRECIOS DE EJEMPLO, pon los tuyos
+      {name:'9kg', price:115}
+    ]
+  },
+  {
+    id:'gs2', name:' Recambio de Cilindro de Gas', cat:'gas', 
+    price:75, old:null, rating:4.6, reviews:115, badge:'', disc:'',
+    freeShip:true, stock:100, visible:true, img:'images/recgas.jpg',
+    desc:'Recambio de cilindros , entregar uno vacio en buen estado (Entrega en 5 dias).'
+  },
+   
+ 
  
 ];
 
