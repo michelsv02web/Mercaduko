@@ -386,7 +386,7 @@ nav{position:sticky;top:0;z-index:1000;background:var(--blue);height:var(--nav-h
   <button class="cattab" data-cat="aseo" onclick="setCatDirect('aseo')"><span class="cattab-icon">🧴</span>Aseo</button>
   <button class="cattab" data-cat="Bebidas" onclick="setCatDirect('Bebidas')"><span class="cattab-icon">🧃</span>Bebidas</button>
   <button class="cattab" data-cat="confituras" onclick="setCatDirect('confituras')"><span class="cattab-icon">🍫</span>Confituras</button>
- <button class="cattab" data-cat="confituras" onclick="setCatDirect('gas')"><span class="cattab-icon">🛢️</span>Gas licuado</button>
+ <button class="cattab" data-cat="gas" onclick="setCatDirect('gas')"><span class="cattab-icon">🛢️</span>Gas licuado</button>
 
 </div>
 
@@ -443,7 +443,7 @@ nav{position:sticky;top:0;z-index:1000;background:var(--blue);height:var(--nav-h
     <div class="cat-pill" data-cat="aseo" onclick="setCatDirect('aseo')"><div class="cat-pill-icon">🧴</div><div class="cat-pill-name">Aseo</div></div>
     <div class="cat-pill" data-cat="Bebidas" onclick="setCatDirect('Bebidas')"><div class="cat-pill-icon">🧃</div><div class="cat-pill-name">Bebidas</div></div>
     <div class="cat-pill" data-cat="confituras" onclick="setCatDirect('confituras')"><div class="cat-pill-icon">🍫</div><div class="cat-pill-name">Confituras</div></div>
-    <div class="cat-pill" data-cat="gas licuado" onclick="setCatDirect('gas')"><div class="cat-pill-icon">🛢️</div><div class="cat-pill-name">Gas Licuado</div></div>
+    <div class="cat-pill" data-cat="gas" onclick="setCatDirect('gas')"><div class="cat-pill-icon">🛢️</div><div class="cat-pill-name">Gas Licuado</div></div>
 </div>
   
 </div>
@@ -609,9 +609,11 @@ if(MANTENIMIENTO) window.location.replace('mantenimiento.html');
    stock: 0       → aparece con sello AGOTADO
    visible:false  → oculto de la tienda (datos guardados)
 
-   flavors:[{name,img,stock?}]  → sabores o marcas (stock:0 = agotado)
+   flavors:[{name,img,stock?,sizes?}]  → sabores o marcas (stock:0 = agotado)
+        └ sizes dentro de un sabor: solo ese sabor tiene esos tamaños
    flavorLabel:'Marca'          → cambia el texto "Sabor:" (opcional)
-   sizes:[{name,price}]         → cantidades con su propio precio
+   sizeLabel:'Tamaño'           → cambia el texto "Cantidad:" (opcional)
+   sizes:[{name,price}]         → tamaños/cantidades con su propio precio
 ══════════════════════════════════════════════════════════ */
 const PRODUCTS = [
   // ── ALIMENTOS ──
@@ -624,7 +626,7 @@ const PRODUCTS = [
   {
     id:'a2', name:'Azúcar Blanca bolsa de 5lb', 
     cat:'alimentos', price:4.50, old:null, rating:4.9, reviews:387, badge:'sale', disc:'',
-    freeShip:true, stock:30, visible:true, img:'images/azucar.jpg',
+    freeShip:true, stock:0, visible:true, img:'images/azucar.jpg',
     desc:'Azúcar blanca refinada, granulado fino. Ideal para repostería y bebidas.'
   },
   {
@@ -636,7 +638,7 @@ const PRODUCTS = [
   {
     id:'a4', name:'Paquete de Pollo [muslo]',
      cat:'alimentos', price:13, old:null, rating:4.8, reviews:201, badge:'hot', disc:'',
-    freeShip:true, stock:0, visible:true, img:'images/pollo.jpg',
+    freeShip:true, stock:30, visible:true, img:'images/pollo.jpg',
     desc:'Muslos de pollo joven en paquete. Calidad premium.'
   },
   {
@@ -648,7 +650,7 @@ const PRODUCTS = [
   {
     id:'a6', name:'Huevos de Exportación x30',
      cat:'alimentos', price:7, old:null, rating:4.8, reviews:90, badge:'hot', disc:'',
-    freeShip:true, stock:0, visible:true, img:'images/huevos.jpg',
+    freeShip:true, stock:30, visible:true, img:'images/huevos.jpg',
     desc:'Cartón de 30 huevos de exportación, blancos, talla grande. Frescos.'
   },
   {
@@ -660,7 +662,7 @@ const PRODUCTS = [
   {
     id:'a8', name:'Spaghetti 500g', cat:'alimentos', 
     price:1, old:null, rating:4.8, reviews:61, badge:'hot', disc:'',
-    freeShip:true, stock:0, visible:true, img:'images/spagueti.jpg',
+    freeShip:true, stock:30, visible:true, img:'images/spagueti.jpg',
     desc:'Spaghetti Italiano, pasta de gran calidad'
   },
   {
@@ -700,7 +702,7 @@ const PRODUCTS = [
     desc:'Paquete de salchichas de pollo 10u.'
   },
    {
-    id:'a15', name:'Mantgequilla con sal', cat:'alimentos', 
+    id:'a15', name:'Mantequilla con sal', cat:'alimentos', 
     price:2, old:null, rating:4.6, reviews:115, badge:'new', disc:'',
     freeShip:true, stock:100, visible:true, img:'images/mantequilla.jpg',
     desc:'Margariña con sal 250g,ideal para las meriendas.'
@@ -711,15 +713,47 @@ const PRODUCTS = [
     freeShip:true, stock:100, visible:true, img:'images/sal.jpg',
     desc:'Sal blanca ,extra fina 1.5lb.'
   },
-  
+   {
+    id:'a17', name:'Azucar Blanca 1kg', cat:'alimentos', 
+    price:2,old:null, rating:4.6, reviews:115, badge:'new', disc:'',
+    freeShip:true, stock:100, visible:true, img:'images/AzucarPac.jpg',
+    desc:'Azucar Blanca Cristal de 1kg.'
+  },
+  {
+    id:'a18', name:'Mayonesa', cat:'alimentos', 
+    price:1.70,old:null, rating:4.6, reviews:115, badge:'new', disc:'',
+    freeShip:true, stock:100, visible:true, img:'images/Mayon.jpg',
+    desc:'Mayonesa Rayan , ideal para saborisar tus meriendas.'
+  },
   
   // ── ASEO ──
   {
     id:'as1', name:'Detergente Defa 500g', cat:'aseo', 
     price:1.50, 
     old:null, rating:4.7, reviews:312, badge:'sale',freeShip:true,
-    stock:0, visible:true, img:'images/detergd.jpg',
+    stock:30, visible:true, img:'images/detergd.jpg',
     desc:'Detergente Defa 500g, fragancia suave y limpieza profunda. Para ropa de color y blanca.'
+  },
+{
+    id:'as2', name:'Jabon de Rosas 75g', cat:'aseo', 
+    price:1.80, 
+    old:null, rating:4.7, reviews:312, badge:'sale',freeShip:true,
+    stock:30, visible:true, img:'images/jabon75.jpg',
+    desc:'Jabon de Rosas ideal para la lipieza y olor de tu piel.'
+  },
+{
+    id:'as3', name:'Pasta de Dientes', cat:'aseo', 
+    price:1, 
+    old:null, rating:4.7, reviews:312, badge:'sale',freeShip:true,
+    stock:30, visible:true, img:'images/PastD.jpg',
+    desc:'Pasta Dental (Denty Fresh) limpieza y blanqueamiento.'
+  },
+{
+    id:'as4', name:'Frasada de Piso', cat:'aseo', 
+    price:0.90, 
+    old:null, rating:4.7, reviews:312, badge:'sale',freeShip:true,
+    stock:30, visible:true, img:'images/Colcha.jpg',
+    desc:'Frasada de Piso ,calidad y durabilidad.'
   },
 
   // ── BEBIDAS ──
@@ -738,18 +772,52 @@ const PRODUCTS = [
       {name:'24u', price:23}
     ]
   },
-  {
-    id:'be2', name:'Yogurt Probiótico 500ml', cat:'Bebidas', price:3, old:null, rating:4.7, reviews:0, badge:'new', disc:'',
-    freeShip:true, stock:20, visible:true, img:'images/yogurtF.jpg',
-    desc:'Yogurt probiótico cremoso 500ml.',
-    flavors:[
-      {name:'Fresa',    img:'images/yogurtF.jpg',          stock:20},
-      {name:'Guanábana',img:'images/yogurt_vainilla.jpg',  stock:0},
-      {name:'Natural',  img:'images/yogurt_natural.jpg',   stock:0}
-    ]
-  },
-  {
-    id:'be3', name:'Jugo Néctar', cat:'Bebidas', price:7, old:null, rating:4.6, reviews:0, badge:'new', disc:'',
+{
+  id:'be2',
+  name:'Yogurt Probiótico',
+  cat:'Bebidas',
+  price:3,
+  old:null,
+  rating:4.7,
+  reviews:0,
+  freeShip:true,
+  stock:20,
+  visible:true,
+  img:'images/yogurtF.jpg',
+  desc:'Yogurt probiótico cremoso 500ml y 1L.',
+  sizeLabel:'Tamaño',
+
+  flavors:[
+    {
+      name:'Fresa',
+      img:'images/yogurtF.jpg',
+      stock:20,
+      sizes:[
+        {name:'500ml', price:3},
+        {name:'1L', price:5}
+      ]
+    },
+    {
+      name:'Guanábana',
+      img:'images/yogurtG.jpg',
+      stock:20,
+      sizes:[
+        {name:'500ml', price:3}
+      ]
+    },
+    {
+      name:'Naranja Piña',
+      img:'images/yogurtNP.jpg',
+      stock:20,
+      sizes:[
+        {name:'500ml', price:3}
+      ]
+    }
+  ]
+},
+   
+
+   {id:'be3', name:'Jugo Néctar', cat:'Bebidas', price:7, old:null, rating:4.6, reviews:0, badge:'new', disc:'',
     freeShip:true, stock:20, visible:true, img:'images/jugoP.jpg',
     desc:'Jugo néctar de frutas, refrescante y disponible en varios sabores.',
     flavors:[
@@ -777,7 +845,29 @@ const PRODUCTS = [
       {name:'24u', price:25}
     ]
   },
-
+   {
+    id:'be5', name:'Malta Bucanero', cat:'Bebidas',
+     price:12, old:null, rating:4.7, reviews:312, badge:'sale', disc:'',
+    freeShip:true, stock:10, visible:true, img:'images/MaltaB.jpg',
+    desc:'Malta Bucanero la preferida, sabor unico.',
+    sizes:[
+      {name:'6u' ,  price:6}, 
+      {name:'12u', price:12},   // ← PRECIOS DE EJEMPLO, pon los tuyos
+      {name:'24u', price:23}
+    ]
+  },
+  {
+    id:'be6', name:'Sidra Eva', cat:'Bebidas', 
+    price:7, old:null, rating:4.7, reviews:312, badge:'', disc:'',
+    freeShip:true, stock:60, visible:true, img:'images/Cidra.jpg',
+    desc:'Sidra selecta de manzana ,ideal para acompañar las cenas .'
+  },
+  {
+    id:'be7', name:'Vinagre de Manzana', cat:'Bebidas', 
+    price:1.70, old:null, rating:4.7, reviews:312, badge:'', disc:'',
+    freeShip:true, stock:60, visible:true, img:'images/Vinagre.jpg',
+    desc:'Vinagre de Manzana , ideal para las comidas .'
+  },
   // ── CONFITURAS ──
   {
     id:'cf1', name:'Crema de Cacao con leche', cat:'confituras', 
@@ -791,19 +881,25 @@ const PRODUCTS = [
     freeShip:true, stock:100, visible:true, img:'images/lecheC.jpg',
     desc:'Leche condensada azucarada ideal para tus dulces.'
   },
+  {
+    id:'cf3', name:'Galletas de Soda', cat:'confituras', 
+    price:4, old:null, rating:4.6, reviews:115, badge:'', disc:'',
+    freeShip:true, stock:100, visible:true, img:'images/Soda.jpg',
+    desc:'Galletas de Sodas (SaltiBlocks 7un) crujientes y sabrosas .'
+  },
 {
     id:'gs1', name:'Cilindro de Gas', cat:'gas', 
     price:110, old:null, rating:4.6, reviews:115, badge:'', disc:'',
     freeShip:true, stock:100, visible:true, img:'images/gas.jpg',
     desc:'Cilindros de gas de 7kg y 9kg (Entrega en 5 dias).'
      ,sizes:[
-      {name:'7kg',  price:105},    // ← PRECIOS DE EJEMPLO, pon los tuyos
+      {name:'7kg',  price:110},    // ← PRECIOS DE EJEMPLO, pon los tuyos
       {name:'9kg', price:115}
     ]
   },
   {
     id:'gs2', name:' Recambio de Cilindro de Gas', cat:'gas', 
-    price:75, old:null, rating:4.6, reviews:115, badge:'', disc:'',
+    price:78, old:null, rating:4.6, reviews:115, badge:'', disc:'',
     freeShip:true, stock:100, visible:true, img:'images/recgas.jpg',
     desc:'Recambio de cilindros , entregar uno vacio en buen estado (Entrega en 5 dias).'
   },
@@ -829,37 +925,72 @@ const starsHtml = r => {
   const full=Math.floor(r), half=(r%1>=.5)?1:0, empty=5-full-half;
   return '★'.repeat(full)+(half?'½':'')+('☆'.repeat(empty));
 };
-const catNames = {alimentos:'Alimentos', aseo:'Aseo', Bebidas:'Bebidas', confituras:'Confituras'};
+const catNames = {alimentos:'Alimentos', aseo:'Aseo', Bebidas:'Bebidas', confituras:'Confituras', gas:'Gas Licuado'};
 const isOutOfStock = p => p.stock === 0;
 const escQ = s => String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'");
 
-/* Sabores / marcas */
+/* Sabores / marcas + tamaños (con disponibilidad por sabor) */
 const hasFlavors = p => Array.isArray(p.flavors) && p.flavors.length>0;
+const flavorLabelOf = p => p.flavorLabel || 'Sabor';
+const sizeLabelOf = p => p.sizeLabel || 'Cantidad';
+const isFlavorOut = (p, name) => {
+  const fl = hasFlavors(p) ? p.flavors.find(x=>x.name===name) : null;
+  return !!(fl && typeof fl.stock==='number' && fl.stock===0);
+};
+
+/* Todos los tamaños que existen en el producto (del producto y de cada sabor) */
+const sizeNames = p => {
+  const names=[];
+  (p.sizes||[]).forEach(s=>{ if(!names.includes(s.name)) names.push(s.name); });
+  (p.flavors||[]).forEach(f=>(f.sizes||[]).forEach(s=>{ if(!names.includes(s.name)) names.push(s.name); }));
+  return names;
+};
+const hasSizes = p => sizeNames(p).length>0;
+
+/* Busca un tamaño: primero en el sabor, si el sabor no tiene lista usa la del producto */
+const sizeEntry = (p, flavorName, sizeName) => {
+  const fl = (hasFlavors(p) && flavorName) ? p.flavors.find(x=>x.name===flavorName) : null;
+  const list = (fl && Array.isArray(fl.sizes)) ? fl.sizes : (p.sizes||[]);
+  return list.find(x=>x.name===sizeName) || null;
+};
+const flavorAvailable = (p, name, size) => {
+  if(isFlavorOut(p,name)) return false;
+  if(size && !sizeEntry(p,name,size)) return false;
+  return true;
+};
+const sizeAvailable = (p, size) => !hasFlavors(p) || p.flavors.some(fl=>flavorAvailable(p,fl.name,size));
+
+const sizeOf = p => {
+  if(!hasSizes(p)) return null;
+  if(selectedSize[p.id]) return selectedSize[p.id];
+  const names=sizeNames(p);
+  return names.find(n=>sizeAvailable(p,n)) || names[0];
+};
 const defaultFlavor = p => {
   if(!hasFlavors(p)) return null;
-  const avail = p.flavors.find(fl => !(typeof fl.stock==='number' && fl.stock===0));
-  return (avail || p.flavors[0]).name;
+  const s=sizeOf(p);
+  const av=p.flavors.find(fl=>flavorAvailable(p,fl.name,s));
+  return (av||p.flavors[0]).name;
 };
-const flavorOf = p => hasFlavors(p) ? (selectedFlavor[p.id] || defaultFlavor(p)) : null;
-const flavorLabelOf = p => p.flavorLabel || 'Sabor';
+const flavorOf = p => {
+  if(!hasFlavors(p)) return null;
+  const sel=selectedFlavor[p.id], s=sizeOf(p);
+  return (sel && flavorAvailable(p,sel,s)) ? sel : defaultFlavor(p);
+};
 const imgOf = p => {
   const f=flavorOf(p);
   if(f){ const fl=p.flavors.find(x=>x.name===f); if(fl && fl.img) return fl.img; }
   return p.img;
 };
-const isFlavorOut = (p, flavorName) => {
-  if(!hasFlavors(p) || !flavorName) return false;
-  const fl = p.flavors.find(x=>x.name===flavorName);
-  return !!(fl && typeof fl.stock==='number' && fl.stock===0);
-};
-
-/* Cantidades (12u / 24u, 6u / 12u...) con precio propio */
-const hasSizes = p => Array.isArray(p.sizes) && p.sizes.length>0;
-const sizeOf  = p => hasSizes(p) ? (selectedSize[p.id] || p.sizes[0].name) : null;
 const priceOf = p => {
-  const s = sizeOf(p);
-  if(s){ const o = p.sizes.find(x=>x.name===s); if(o) return o.price; }
-  return p.price;
+  const e = sizeEntry(p, flavorOf(p), sizeOf(p));
+  return e ? e.price : p.price;
+};
+const allPrices = p => {
+  const arr=[];
+  (p.sizes||[]).forEach(s=>arr.push(s.price));
+  (p.flavors||[]).forEach(f=>(f.sizes||[]).forEach(s=>arr.push(s.price)));
+  return arr.length ? arr : [p.price];
 };
 const cartKeyOf = p => {
   const f=flavorOf(p), s=sizeOf(p);
@@ -868,7 +999,7 @@ const cartKeyOf = p => {
 const itemLabel = i => i.product.name + (i.flavor?' ('+i.flavor+')':'') + (i.size?' · '+i.size:'');
 const cartTotal = () => Object.values(cart).reduce((s,i)=>s+i.price*i.qty,0);
 
-/* Chips de marca/sabor + cantidad. mode: 'card' o 'pd' (modal) */
+/* Chips: primero el tamaño, luego el sabor (los sabores sin ese tamaño se desactivan) */
 function optionChips(p, mode){
   const hF = mode==='pd'?'pickFlavorPD':'pickFlavorCard';
   const hS = mode==='pd'?'pickSizePD':'pickSizeCard';
@@ -876,20 +1007,26 @@ function optionChips(p, mode){
   const lblCls = mode==='pd'?'pd-flavor-label':'flavor-label';
   const attr = mode==='card'?'onclick="event.stopPropagation()"':'';
   let h='';
-  if(hasFlavors(p)){
-    const cur=flavorOf(p);
-    h+=`<div class="${rowCls}" ${attr}><span class="${lblCls}">${flavorLabelOf(p)}:</span>`+
-      p.flavors.map(fl=>{
-        const o=isFlavorOut(p,fl.name);
-        return `<button class="flavor-chip ${cur===fl.name?'active':''} ${o?'out':''}" ${o?'disabled':''}
-          onclick="${hF}('${p.id}','${escQ(fl.name)}')">${fl.name}${o?' (agotado)':''}</button>`;
-      }).join('')+`</div>`;
-  }
   if(hasSizes(p)){
     const cur=sizeOf(p);
-    h+=`<div class="${rowCls}" ${attr}><span class="${lblCls}">Cantidad:</span>`+
-      p.sizes.map(sz=>`<button class="flavor-chip ${cur===sz.name?'active':''}"
-        onclick="${hS}('${p.id}','${escQ(sz.name)}')">${sz.name}</button>`).join('')+`</div>`;
+    h+=`<div class="${rowCls}" ${attr}><span class="${lblCls}">${sizeLabelOf(p)}:</span>`+
+      sizeNames(p).map(n=>{
+        const ok=sizeAvailable(p,n);
+        return `<button class="flavor-chip ${cur===n?'active':''} ${ok?'':'out'}" ${ok?'':'disabled'}
+          onclick="${hS}('${p.id}','${escQ(n)}')">${n}${ok?'':' (agotado)'}</button>`;
+      }).join('')+`</div>`;
+  }
+  if(hasFlavors(p)){
+    const cur=flavorOf(p), s=sizeOf(p);
+    h+=`<div class="${rowCls}" ${attr}><span class="${lblCls}">${flavorLabelOf(p)}:</span>`+
+      p.flavors.map(fl=>{
+        const out=isFlavorOut(p,fl.name);
+        const noSize=!out && s && !sizeEntry(p,fl.name,s);
+        const dis=out||noSize;
+        const note=out?' (agotado)':noSize?` (sin ${s})`:'';
+        return `<button class="flavor-chip ${cur===fl.name?'active':''} ${dis?'out':''}" ${dis?'disabled':''}
+          onclick="${hF}('${p.id}','${escQ(fl.name)}')">${fl.name}${note}</button>`;
+      }).join('')+`</div>`;
   }
   return h;
 }
@@ -1025,7 +1162,19 @@ function renderGrid(){
 }
 
 function pickFlavorCard(id, name){ selectedFlavor[id]=name; renderGrid(); }
-function pickSizeCard(id, name){ selectedSize[id]=name; renderGrid(); }
+function setSize(id, name){
+  const p=PRODUCTS.find(x=>x.id===id); if(!p) return;
+  selectedSize[id]=name;
+  /* si el sabor elegido no existe en ese tamaño, cambia al primero que sí */
+  if(hasFlavors(p)){
+    const cur=selectedFlavor[id];
+    if(!cur || !flavorAvailable(p,cur,name)){
+      const av=p.flavors.find(fl=>flavorAvailable(p,fl.name,name));
+      if(av) selectedFlavor[id]=av.name; else delete selectedFlavor[id];
+    }
+  }
+}
+function pickSizeCard(id, name){ setSize(id,name); renderGrid(); }
 
 const cardQtyMap={};
 function cardQtyChange(key,d){
@@ -1107,7 +1256,7 @@ document.getElementById('pdOverlay').addEventListener('click',e=>{if(e.target===
 
 function pdQty(d){pdQty_n=Math.max(1,pdQty_n+d);document.getElementById('pdQnum').textContent=pdQty_n;}
 function pickFlavorPD(id, name){ selectedFlavor[id]=name; renderPDDynamic(); renderGrid(); }
-function pickSizePD(id, name){ selectedSize[id]=name; renderPDDynamic(); renderGrid(); }
+function pickSizePD(id, name){ setSize(id,name); renderPDDynamic(); renderGrid(); }
 
 function addFromPD(){
   const p=pdProd; if(!p||isOutOfStock(p)) return;
@@ -1218,7 +1367,7 @@ function updateWishPanel(){
   box.innerHTML=items.map(p=>{
     const oos=isOutOfStock(p);
     const inCart=Object.values(cart).some(i=>i.product.id===p.id);
-    const fromPrice = hasSizes(p) ? Math.min(...p.sizes.map(s=>s.price)) : p.price;
+    const fromPrice = Math.min(...allPrices(p));
     return `<div class="witem">
       <div class="witem-img">${isUrl(p.img)?`<img src="${p.img}" alt="${p.name}">`:p.img||'📦'}</div>
       <div class="witem-info">
