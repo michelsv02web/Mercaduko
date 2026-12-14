@@ -613,7 +613,8 @@ if(MANTENIMIENTO) window.location.replace('mantenimiento.html');
         └ sizes dentro de un sabor: solo ese sabor tiene esos tamaños
    flavorLabel:'Marca'          → cambia el texto "Sabor:" (opcional)
    sizeLabel:'Tamaño'           → cambia el texto "Cantidad:" (opcional)
-   sizes:[{name,price}]         → tamaños/cantidades con su propio precio
+   sizes:[{name,price,stock?}]  → tamaños/cantidades con su propio precio
+        └ stock:0 en un tamaño → ese tamaño queda AGOTADO (solo en ese sabor si está dentro de un sabor)
 ══════════════════════════════════════════════════════════ */
 const PRODUCTS = [
   // ── ALIMENTOS ──
@@ -626,7 +627,7 @@ const PRODUCTS = [
   {
     id:'a2', name:'Azúcar Blanca bolsa de 5lb', 
     cat:'alimentos', price:4.50, old:null, rating:4.9, reviews:387, badge:'sale', disc:'',
-    freeShip:true, stock:0, visible:true, img:'images/azucar.jpg',
+    freeShip:true, stock:30, visible:true, img:'images/azucar.jpg',
     desc:'Azúcar blanca refinada, granulado fino. Ideal para repostería y bebidas.'
   },
   {
@@ -638,7 +639,7 @@ const PRODUCTS = [
   {
     id:'a4', name:'Paquete de Pollo [muslo]',
      cat:'alimentos', price:13, old:null, rating:4.8, reviews:201, badge:'hot', disc:'',
-    freeShip:true, stock:30, visible:true, img:'images/pollo.jpg',
+    freeShip:true, stock:0, visible:true, img:'images/pollo.jpg',
     desc:'Muslos de pollo joven en paquete. Calidad premium.'
   },
   {
@@ -661,8 +662,8 @@ const PRODUCTS = [
   },
   {
     id:'a8', name:'Spaghetti 500g', cat:'alimentos', 
-    price:1.80, old:null, rating:4.8, reviews:61, badge:'hot', disc:'',
-    freeShip:true, stock:30, visible:true, img:'images/spagueti.jpg',
+    price:1, old:null, rating:4.8, reviews:61, badge:'hot', disc:'',
+    freeShip:true, stock:0, visible:true, img:'images/spagueti.jpg',
     desc:'Spaghetti Italiano, pasta de gran calidad'
   },
   {
@@ -702,7 +703,7 @@ const PRODUCTS = [
     desc:'Paquete de salchichas de pollo 10u.'
   },
    {
-    id:'a15', name:'Mantequilla con sal', cat:'alimentos', 
+    id:'a15', name:'Mantgequilla con sal', cat:'alimentos', 
     price:2, old:null, rating:4.6, reviews:115, badge:'new', disc:'',
     freeShip:true, stock:100, visible:true, img:'images/mantequilla.jpg',
     desc:'Margariña con sal 250g,ideal para las meriendas.'
@@ -720,11 +721,12 @@ const PRODUCTS = [
     desc:'Azucar Blanca Cristal de 1kg.'
   },
   {
-    id:'a18', name:'Mayonesa', cat:'alimentos', 
-    price:1.70,old:null, rating:4.6, reviews:115, badge:'new', disc:'',
-    freeShip:true, stock:100, visible:true, img:'images/Mayon.jpg',
-    desc:'Mayonesa Rayan , ideal para saborisar tus meriendas.'
+    id:'a18', name:'Bacon(2lb)', cat:'alimentos', 
+    price:6.75,old:null, rating:4.6, reviews:115, badge:'new', disc:'',
+    freeShip:true, stock:100, visible:true, img:'images/Bacon.jpg',
+    desc:'Bacon exelencia y calidad , paquetes de 2lb.'
   },
+  
   
   // ── ASEO ──
   {
@@ -738,7 +740,7 @@ const PRODUCTS = [
     id:'as2', name:'Jabon de Rosas 75g', cat:'aseo', 
     price:1.80, 
     old:null, rating:4.7, reviews:312, badge:'sale',freeShip:true,
-    stock:30, visible:true, img:'images/Jabon75.jpg',
+    stock:30, visible:true, img:'images/jabon75.jpg',
     desc:'Jabon de Rosas ideal para la lipieza y olor de tu piel.'
   },
 {
@@ -793,8 +795,8 @@ const PRODUCTS = [
       img:'images/yogurtF.jpg',
       stock:20,
       sizes:[
-        {name:'500ml', price:3},
-        {name:'1L', price:5}
+        {name:'500ml', price:3, stock:0},
+        {name:'1L', price:5, stock:20}   // ← pon stock:0 si se agota el 1L de Fresa
       ]
     },
     {
@@ -802,7 +804,7 @@ const PRODUCTS = [
       img:'images/yogurtG.jpg',
       stock:20,
       sizes:[
-        {name:'500ml', price:3}
+        {name:'500ml', price:3, stock:20}
       ]
     },
     {
@@ -810,7 +812,7 @@ const PRODUCTS = [
       img:'images/yogurtNP.jpg',
       stock:20,
       sizes:[
-        {name:'500ml', price:3}
+        {name:'500ml', price:3, stock:20}
       ]
     }
   ]
@@ -837,7 +839,7 @@ const PRODUCTS = [
     desc:'Cerveza cubana en lata, bien fría. Elige tu marca y la cantidad.',
     flavorLabel:'Marca',
     flavors:[
-      {name:'Cristal', img:'images/cervezaCristal.jpg',stock:20},
+      {name:'Cristal', img:'images/CervezaC.jpg',stock:20},
       {name:'Mayabe',  img:'images/cervezaM.jpg',stock:20},
     ],
     sizes:[
@@ -856,17 +858,15 @@ const PRODUCTS = [
       {name:'24u', price:23}
     ]
   },
-  {
-    id:'be6', name:'Sidra Eva', cat:'Bebidas', 
-    price:7, old:null, rating:4.7, reviews:312, badge:'', disc:'',
-    freeShip:true, stock:60, visible:true, img:'images/Cidra.jpg',
-    desc:'Sidra selecta de manzana ,ideal para acompañar las cenas .'
-  },
-  {
-    id:'be7', name:'Vinagre de Manzana', cat:'Bebidas', 
-    price:1.70, old:null, rating:4.7, reviews:312, badge:'', disc:'',
-    freeShip:true, stock:60, visible:true, img:'images/Vinagre.jpg',
-    desc:'Vinagre de Manzana , ideal para las comidas .'
+   {
+    id:'be6', name:'Cafe Cappuccino', cat:'Bebidas',
+     price:11, old:null, rating:4.7, reviews:312, badge:'sale', disc:'',
+    freeShip:true, stock:10, visible:true, img:'images/CafeC.jpg',
+    desc:'Cafe Cappuccino ideal para tus desayunos.',
+    sizes:[
+      {name:'unudad (25g)' ,  price:0.60}, 
+      {name:'Paq (20)',     price:11},   // ← PRECIOS DE EJEMPLO, pon los tuyos
+    ]
   },
   // ── CONFITURAS ──
   {
@@ -881,25 +881,19 @@ const PRODUCTS = [
     freeShip:true, stock:100, visible:true, img:'images/lecheC.jpg',
     desc:'Leche condensada azucarada ideal para tus dulces.'
   },
-  {
-    id:'cf3', name:'Galletas de Soda', cat:'confituras', 
-    price:4, old:null, rating:4.6, reviews:115, badge:'', disc:'',
-    freeShip:true, stock:100, visible:true, img:'images/Soda.jpg',
-    desc:'Galletas de Sodas (SaltiBlocks 7un) crujientes y sabrosas .'
-  },
 {
     id:'gs1', name:'Cilindro de Gas', cat:'gas', 
     price:110, old:null, rating:4.6, reviews:115, badge:'', disc:'',
     freeShip:true, stock:100, visible:true, img:'images/gas.jpg',
     desc:'Cilindros de gas de 7kg y 9kg (Entrega en 5 dias).'
      ,sizes:[
-      {name:'7kg',  price:110},    // ← PRECIOS DE EJEMPLO, pon los tuyos
+      {name:'7kg',  price:105},    // ← PRECIOS DE EJEMPLO, pon los tuyos
       {name:'9kg', price:115}
     ]
   },
   {
     id:'gs2', name:' Recambio de Cilindro de Gas', cat:'gas', 
-    price:78, old:null, rating:4.6, reviews:115, badge:'', disc:'',
+    price:75, old:null, rating:4.6, reviews:115, badge:'', disc:'',
     freeShip:true, stock:100, visible:true, img:'images/recgas.jpg',
     desc:'Recambio de cilindros , entregar uno vacio en buen estado (Entrega en 5 dias).'
   },
@@ -953,12 +947,27 @@ const sizeEntry = (p, flavorName, sizeName) => {
   const list = (fl && Array.isArray(fl.sizes)) ? fl.sizes : (p.sizes||[]);
   return list.find(x=>x.name===sizeName) || null;
 };
+/* Un tamaño con stock:0 está agotado */
+const entryOut = e => !!(e && typeof e.stock==='number' && e.stock===0);
 const flavorAvailable = (p, name, size) => {
   if(isFlavorOut(p,name)) return false;
-  if(size && !sizeEntry(p,name,size)) return false;
+  if(size){
+    const e=sizeEntry(p,name,size);
+    if(!e || entryOut(e)) return false;
+  }
   return true;
 };
-const sizeAvailable = (p, size) => !hasFlavors(p) || p.flavors.some(fl=>flavorAvailable(p,fl.name,size));
+const sizeAvailable = (p, size) => {
+  if(!hasFlavors(p)){ const e=sizeEntry(p,null,size); return !!e && !entryOut(e); }
+  return p.flavors.some(fl=>flavorAvailable(p,fl.name,size));
+};
+/* ¿La opción elegida (sabor + tamaño) está agotada? */
+const selectionOut = p => {
+  if(isFlavorOut(p,flavorOf(p))) return true;
+  const s=sizeOf(p);
+  return !!(s && entryOut(sizeEntry(p,flavorOf(p),s)));
+};
+const outLabel = p => isFlavorOut(p,flavorOf(p)) ? flavorLabelOf(p) : sizeLabelOf(p);
 
 const sizeOf = p => {
   if(!hasSizes(p)) return null;
@@ -1021,9 +1030,11 @@ function optionChips(p, mode){
     h+=`<div class="${rowCls}" ${attr}><span class="${lblCls}">${flavorLabelOf(p)}:</span>`+
       p.flavors.map(fl=>{
         const out=isFlavorOut(p,fl.name);
-        const noSize=!out && s && !sizeEntry(p,fl.name,s);
-        const dis=out||noSize;
-        const note=out?' (agotado)':noSize?` (sin ${s})`:'';
+        const e=s?sizeEntry(p,fl.name,s):null;
+        const noSize=!out && s && !e;
+        const sizeOut=!out && !!e && entryOut(e);
+        const dis=out||noSize||sizeOut;
+        const note=out?' (agotado)':noSize?` (sin ${s})`:sizeOut?` (${s} agotado)`:'';
         return `<button class="flavor-chip ${cur===fl.name?'active':''} ${dis?'out':''}" ${dis?'disabled':''}
           onclick="${hF}('${p.id}','${escQ(fl.name)}')">${fl.name}${note}</button>`;
       }).join('')+`</div>`;
@@ -1112,13 +1123,13 @@ function renderGrid(){
     const oosBadge = oos
       ? `<span class="pbadge pbadge-agotado">AGOTADO</span>` : mainBadge;
 
-    const curFlavorOut = hasFlavors(p) && isFlavorOut(p, curFlavor);
+    const curFlavorOut = selectionOut(p);
     const flavorRow = !oos ? optionChips(p,'card') : '';
 
     const addBtn = oos
       ? `<button class="padd-btn-out" disabled>Sin stock</button>`
       : curFlavorOut
-      ? `<button class="padd-btn-out" disabled>${flavorLabelOf(p)} agotado</button>`
+      ? `<button class="padd-btn-out" disabled>${outLabel(p)} agotado</button>`
       : `<button class="padd-btn ${inCart?'added':''}"
            onclick="event.stopPropagation();addToCartFromCard('${p.id}')">
            ${inCart?`🛒 Ver Carrito (${inCart})`:'+ Agregar'}
@@ -1186,7 +1197,7 @@ function addToCartFromCard(id){
   const p=PRODUCTS.find(x=>x.id===id); if(!p) return;
   if(isOutOfStock(p)){toast('⚠️ Producto agotado'); return;}
   const flavor=flavorOf(p);
-  if(isFlavorOut(p,flavor)){toast('⚠️ Ese sabor está agotado'); return;}
+  if(selectionOut(p)){toast('⚠️ Esa opción está agotada'); return;}
   const ckey=cartKeyOf(p);
   if(cart[ckey]){toggleCart(); return;}
   const qty=cardQtyMap[ckey]||1;
@@ -1221,7 +1232,7 @@ function renderPDDynamic(){
   const wishBtn=`<button class="pd-wish-toggle ${wish.has(p.id)?'on':''}" id="pdWishBtn" onclick="toggleWishPD()">${wish.has(p.id)?'❤️':'🤍'}</button>`;
   let main;
   if(oos) main=`<button class="pd-add-btn-out" disabled>⛔ Producto Agotado</button>`;
-  else if(isFlavorOut(p,flavorOf(p))) main=`<button class="pd-add-btn-out" disabled>⛔ ${flavorLabelOf(p)} Agotado</button>`;
+  else if(selectionOut(p)) main=`<button class="pd-add-btn-out" disabled>⛔ ${outLabel(p)} Agotado</button>`;
   else {
     const inCart=cart[cartKeyOf(p)];
     main = inCart
@@ -1261,7 +1272,7 @@ function pickSizePD(id, name){ setSize(id,name); renderPDDynamic(); renderGrid()
 function addFromPD(){
   const p=pdProd; if(!p||isOutOfStock(p)) return;
   const flavor=flavorOf(p);
-  if(isFlavorOut(p,flavor)){toast('⚠️ Ese sabor está agotado'); return;}
+  if(selectionOut(p)){toast('⚠️ Esa opción está agotada'); return;}
   const ckey=cartKeyOf(p);
   if(cart[ckey]) cart[ckey].qty+=pdQty_n;
   else cart[ckey]={product:p,qty:pdQty_n,flavor,size:sizeOf(p),price:priceOf(p)};
