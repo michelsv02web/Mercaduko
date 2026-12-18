@@ -387,6 +387,7 @@ nav{position:sticky;top:0;z-index:1000;background:var(--blue);height:var(--nav-h
   <button class="cattab" data-cat="Bebidas" onclick="setCatDirect('Bebidas')"><span class="cattab-icon">🧃</span>Bebidas</button>
   <button class="cattab" data-cat="confituras" onclick="setCatDirect('confituras')"><span class="cattab-icon">🍫</span>Confituras</button>
  <button class="cattab" data-cat="gas" onclick="setCatDirect('gas')"><span class="cattab-icon">🛢️</span>Gas licuado</button>
+ <button class="cattab" data-cat="gas" onclick="setCatDirect('combos')"><span class="cattab-icon">📦</span>Combukos</button>
 
 </div>
 
@@ -444,7 +445,10 @@ nav{position:sticky;top:0;z-index:1000;background:var(--blue);height:var(--nav-h
     <div class="cat-pill" data-cat="Bebidas" onclick="setCatDirect('Bebidas')"><div class="cat-pill-icon">🧃</div><div class="cat-pill-name">Bebidas</div></div>
     <div class="cat-pill" data-cat="confituras" onclick="setCatDirect('confituras')"><div class="cat-pill-icon">🍫</div><div class="cat-pill-name">Confituras</div></div>
     <div class="cat-pill" data-cat="gas" onclick="setCatDirect('gas')"><div class="cat-pill-icon">🛢️</div><div class="cat-pill-name">Gas Licuado</div></div>
-</div>
+    <div class="cat-pill" data-cat="gas" onclick="setCatDirect('combos')"><div class="cat-pill-icon">📦</div><div class="cat-pill-name">Combukos</div></div>
+ </div>
+
+
   
 </div>
 
@@ -868,6 +872,13 @@ const PRODUCTS = [
       {name:'Paq (20)',     price:11},   // ← PRECIOS DE EJEMPLO, pon los tuyos
     ]
   },
+  {
+    id:'be7', name:'Sidra Eva', cat:'Bebidas', 
+    price:7, 
+    old:null, rating:4.7, reviews:312, badge:'sale',freeShip:true,
+    stock:30, visible:true, img:'images/Cidra.jpg',
+    desc:'Sidra Eva de manzana ideal para brindar en tus Celebraciones.'
+  },
   // ── CONFITURAS ──
   {
     id:'cf1', name:'Crema de Cacao con leche', cat:'confituras', 
@@ -883,22 +894,34 @@ const PRODUCTS = [
   },
 {
     id:'gs1', name:'Cilindro de Gas', cat:'gas', 
-    price:100, old:null, rating:4.6, reviews:115, badge:'', disc:'',
+    price:110, old:null, rating:4.6, reviews:115, badge:'', disc:'',
     freeShip:true, stock:100, visible:true, img:'images/gas.jpg',
     desc:'Cilindros de gas de 7kg y 9kg (Entrega en 5 dias).'
      ,sizes:[
-      {name:'7kg',  price:100},    // ← PRECIOS DE EJEMPLO, pon los tuyos
-      {name:'9kg', price:105}
+      {name:'7kg',  price:105},    // ← PRECIOS DE EJEMPLO, pon los tuyos
+      {name:'9kg', price:115}
     ]
   },
   {
     id:'gs2', name:' Recambio de Cilindro de Gas', cat:'gas', 
-    price:78, old:null, rating:4.6, reviews:115, badge:'', disc:'',
-    freeShip:true, stock:0, visible:true, img:'images/recgas.jpg',
+    price:75, old:null, rating:4.6, reviews:115, badge:'', disc:'',
+    freeShip:true, stock:100, visible:true, img:'images/recgas.jpg',
     desc:'Recambio de cilindros , entregar uno vacio en buen estado (Entrega en 5 dias).'
   },
    
- 
+     // ── COMBOS ──
+  {
+    id:'cb1', name:'Combo Navideño', cat:'combos', 
+    price:120, old:null, rating:4.7, reviews:312, badge:'', disc:'',
+    freeShip:true, stock:60, visible:true, img:'images/ComboN.jpg',
+    desc:'Combo compuesto por: 1 Pierna de cerdo de 24.5lb,1 Caja de Cerveza,1 Botella de Sidra,12 Maltas Bucanero.'
+  },
+   {
+    id:'cb2', name:'Combo Fin de Año', cat:'combos', 
+    price:95, old:null, rating:4.7, reviews:312, badge:'', disc:'',
+    freeShip:true, stock:60, visible:true, img:'images/ComboF.jpg',
+    desc:'Combo compuesto por: 1 Pierna de cerdo de 20lb,1 Caja de Cerveza,1 Botella de Sidra.'
+  },
  
 ];
 
